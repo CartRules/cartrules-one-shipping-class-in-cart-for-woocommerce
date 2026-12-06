@@ -20,15 +20,11 @@ function cartrules_oscic_settings_fields( $settings, $section_id ) {
 		return $settings;
 	}
 
-	return array(
+	$fields = array(
 		array(
 			'title' => __( 'One Shipping Class in Cart', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
 			'type'  => 'title',
-			/* translators: %s: link to the CartRules PRO plugin page. */
-			'desc'  => sprintf(
-				__( 'Prevent customers from mixing products with different shipping classes in the same cart. Need more control? %1$s puts every cart rule (category, tag, brand, shipping class, product type) in one place. Each rule can target specific shipping classes instead of "any one at a time" (for example, only keep "Gift Cards" separate), and you get unlimited custom rules with full control over when each one applies. It also checks for other cart restrictions already running on your store, whether from another CartRules plugin or your own custom code, so nothing quietly conflicts.', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
-				'<a href="https://cartrules.com/product/cartrules-one-in-cart-pro/" target="_blank" rel="noopener noreferrer">CartRules One in Cart PRO</a>'
-			),
+			'desc'  => __( 'Prevent customers from mixing products with different shipping classes in the same cart.', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
 			'id'    => 'cartrules_oscic_settings_title',
 		),
 		array(
@@ -70,5 +66,26 @@ function cartrules_oscic_settings_fields( $settings, $section_id ) {
 			'type' => 'sectionend',
 			'id'   => 'cartrules_oscic_settings_end',
 		),
+	);
+
+	return array_merge(
+		$fields,
+		CartRules_Pro_Suggestions::fields(
+			'oscic',
+			array(
+				array(
+					'title' => __( 'Only selected shipping classes', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
+					'text'  => __( 'Keep only the shipping classes you pick separate, and let all the others mix freely.', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
+				),
+				array(
+					'title' => __( 'Several rules at once', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
+					'text'  => __( 'Combine category, tag, brand, shipping class and product type rules, each with its own action and message.', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
+				),
+				array(
+					'title' => __( 'Conflict check', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
+					'text'  => __( 'Spot other cart restrictions already running on your store, from another CartRules plugin or custom code.', 'cartrules-one-shipping-class-in-cart-for-woocommerce' ),
+				),
+			)
+		)
 	);
 }
